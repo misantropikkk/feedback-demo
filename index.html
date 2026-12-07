@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>Обратная связь БКС · прототип</title><style>
+:root{--surface:#eff2f6;--card:#fdfdfd;--ink:#282929;--sub:#505252;--muted:#777879;--line:#dedfe2;--blue:#006fee;--red:#d9303f;--green:#00a991;--gray:#f1f1f2;--font:"Suisse Intl",Arial,sans-serif}
+*,*:before,*:after{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fff;font:16px/20px var(--font)}[hidden]{display:none!important}button,input,textarea,select{font:inherit;color:inherit}input,button,textarea,select{min-width:0}button{cursor:pointer}button:disabled{cursor:default}img{display:block;width:24px;height:24px}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,label.pick:focus-within{outline:2px solid #1555bf;outline-offset:3px}
+.workspace{width:min(100%,1080px);margin:auto}.screen{margin:8px;max-width:436px}.shell{background:var(--surface);padding:24px 8px 8px;border-radius:24px}.hero{padding:0 8px;margin-bottom:24px}h1{font-size:32px;line-height:36px;font-weight:600;letter-spacing:-1.6px;margin:0 0 12px}.hero p{margin:0;color:var(--sub)}.steps{display:grid;gap:12px}.card{background:var(--card);border-radius:16px;padding:24px 16px}.heading{display:flex;align-items:center;gap:16px;min-width:0}.heading h2,.success h2{margin:0;font:600 20px/24px var(--font);letter-spacing:-.3px}.heading p{margin:4px 0 0;font:14px/16px var(--font);color:var(--muted);overflow-wrap:anywhere}.number{width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--blue);color:white}.number img{width:20px;height:20px}.number img.white{filter:brightness(0) invert(1)}.inactive{color:#808080}.inactive .number{background:var(--gray);color:#747474}.fields{display:grid;gap:16px;margin-top:24px}.fieldbox{display:grid;gap:4px}.field,.textframe{position:relative;display:block;border:1px solid var(--line);border-radius:8px;background:var(--card);min-height:56px}.field input,.textframe textarea{border:0;background:transparent;display:block;width:100%;outline:none;padding:17px 19px;min-height:54px}.field input:focus,.textframe textarea:focus{outline:none}.field:focus-within,.textframe:focus-within{border-color:#777}.fieldbox.bad .field,.textframe.bad{border-color:var(--red)}.field input::placeholder,.textframe textarea::placeholder{color:#85858c}.field input:placeholder-shown::placeholder,.textframe textarea:placeholder-shown::placeholder{color:#a7a8b0}.field label,.textframe label{position:absolute;top:3px;left:19px;color:var(--muted);font:12px/16px var(--font);pointer-events:none}.field input:placeholder-shown:not(:focus)+label,.textframe textarea:placeholder-shown:not(:focus)+label{opacity:0}.field input:focus,.field input:not(:placeholder-shown){padding-top:21px;padding-bottom:9px}.fieldbox small,.filehint,.files-count,.counter{font:12px/14px var(--font);color:var(--muted)}.fieldbox.bad small,.error,.textframe.bad .counter{color:#c82337}.error{font-size:14px;margin:4px 0 0}.consent{display:flex;align-items:flex-start;gap:8px;margin-top:24px;color:var(--muted);font:14px/16px var(--font)}.consent input,.choices input{appearance:none;display:block;margin:0;width:24px;height:24px;flex:none;border:0;background:transparent url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPgo8ZyBpZD0iMjRweC9jaGVja2JveCI+CjxyZWN0IGlkPSJSZWN0YW5nbGUgMjg3IiB4PSIxLjUiIHk9IjEuNSIgd2lkdGg9IjIxIiBoZWlnaHQ9IjIxIiByeD0iMy41IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjQzhDN0NDIi8+CjxnIGlkPSJWZWN0b3IiPgo8dXNlIHhsaW5rOmhyZWY9IiNzdHJva2UwXzBfNjEiIGZpbGw9IndoaXRlIi8+CjxtYXNrIGlkPSJzdHJva2UxXzBfNjEiIG1hc2tVbml0cz0idXNlclNwYWNlT25Vc2UiIHg9IjYiIHk9IjciIHdpZHRoPSIxMyIgaGVpZ2h0PSIxMCIgZmlsbD0iYmxhY2siPgo8cmVjdCBmaWxsPSJ3aGl0ZSIgeD0iNiIgeT0iNyIgd2lkdGg9IjEzIiBoZWlnaHQ9IjEwIi8+Cjx1c2UgeGxpbms6aHJlZj0iI3N0cm9rZTBfMF82MSIvPgo8L21hc2s+CjxwYXRoIGQ9Ik0xMC44NSAxNkMxMC43MDQxIDE2IDEwLjU2NDMgMTUuOTM5OSAxMC40NjExIDE1LjgzMjdMNy4xNjEwOCAxMi40MDRDNi45NDYzMSAxMi4xODA4IDYuOTQ2MzEgMTEuODE5MSA3LjE2MTA4IDExLjU5NkM3LjM3NTg2IDExLjM3MjggNy43MjQxNSAxMS4zNzI4IDcuOTM4NzkgMTEuNTk2TDEwLjg1IDE0LjYyMDZMMTcuMDYxMiA4LjE2NzM2QzE3LjI3NiA3Ljk0NDIxIDE3LjYyNDMgNy45NDQyMSAxNy44Mzg5IDguMTY3MzZDMTguMDUzNyA4LjM5MDUgMTguMDUzNyA4Ljc1MjM2IDE3LjgzODkgOC45NzU1MUwxMS4yMzg4IDE1LjgzMjdDMTEuMTM1NyAxNS45Mzk5IDEwLjk5NTkgMTYgMTAuODUgMTZaIiBzdHJva2U9IndoaXRlIiBtYXNrPSJ1cmwoI3N0cm9rZTFfMF82MSkiLz4KPC9nPgo8L2c+CjxkZWZzPgo8cGF0aCBpZD0ic3Ryb2tlMF8wXzYxIiBkPSJNMTAuODUgMTZDMTAuNzA0MSAxNiAxMC41NjQzIDE1LjkzOTkgMTAuNDYxMSAxNS44MzI3TDcuMTYxMDggMTIuNDA0QzYuOTQ2MzEgMTIuMTgwOCA2Ljk0NjMxIDExLjgxOTEgNy4xNjEwOCAxMS41OTZDNy4zNzU4NiAxMS4zNzI4IDcuNzI0MTUgMTEuMzcyOCA3LjkzODc5IDExLjU5NkwxMC44NSAxNC42MjA2TDE3LjA2MTIgOC4xNjczNkMxNy4yNzYgNy45NDQyMSAxNy42MjQzIDcuOTQ0MjEgMTcuODM4OSA4LjE2NzM2QzE4LjA1MzcgOC4zOTA1IDE4LjA1MzcgOC43NTIzNiAxNy44Mzg5IDguOTc1NTFMMTEuMjM4OCAxNS44MzI3QzExLjEzNTcgMTUuOTM5OSAxMC45OTU5IDE2IDEwLjg1IDE2WiIvPgo8L2RlZnM+Cjwvc3ZnPgo=") center/contain no-repeat;cursor:pointer}.consent input:checked{background-image:url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0LjUiIHZpZXdCb3g9IjAgMCAyNCAyNC41IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIj4KPGcgaWQ9IjI0cHgvY2hlY2tib3giPgo8cmVjdCBpZD0iUmVjdGFuZ2xlIDI4NyIgeD0iMSIgeT0iMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiByeD0iNCIgZmlsbD0iIzAwNkRGMCIvPgo8ZyBpZD0iVmVjdG9yIiBmaWx0ZXI9InVybCgjZmlsdGVyMF9kXzBfNTQpIj4KPHVzZSB4bGluazpocmVmPSIjc3Ryb2tlMF8wXzU0IiBmaWxsPSJ3aGl0ZSIvPgo8bWFzayBpZD0ic3Ryb2tlMV8wXzU0IiBtYXNrVW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4PSI2IiB5PSI3IiB3aWR0aD0iMTMiIGhlaWdodD0iMTAiIGZpbGw9ImJsYWNrIj4KPHJlY3QgZmlsbD0id2hpdGUiIHg9IjYiIHk9IjciIHdpZHRoPSIxMyIgaGVpZ2h0PSIxMCIvPgo8dXNlIHhsaW5rOmhyZWY9IiNzdHJva2UwXzBfNTQiLz4KPC9tYXNrPgo8cGF0aCBkPSJNMTAuODUgMTZDMTAuNzA0MSAxNiAxMC41NjQzIDE1LjkzOTkgMTAuNDYxMSAxNS44MzI3TDcuMTYxMDggMTIuNDA0QzYuOTQ2MzEgMTIuMTgwOCA2Ljk0NjMxIDExLjgxOTEgNy4xNjEwOCAxMS41OTZDNy4zNzU4NiAxMS4zNzI4IDcuNzI0MTUgMTEuMzcyOCA3LjkzODc5IDExLjU5NkwxMC44NSAxNC42MjA2TDE3LjA2MTIgOC4xNjczNkMxNy4yNzYgNy45NDQyMSAxNy42MjQzIDcuOTQ0MjEgMTcuODM4OSA4LjE2NzM2QzE4LjA1MzcgOC4zOTA1IDE4LjA1MzcgOC43NTIzNiAxNy44Mzg5IDguOTc1NTFMMTEuMjM4OCAxNS44MzI3QzExLjEzNTcgMTUuOTM5OSAxMC45OTU5IDE2IDEwLjg1IDE2WiIgc3Ryb2tlPSJ3aGl0ZSIgbWFzaz0idXJsKCNzdHJva2UxXzBfNTQpIi8+CjwvZz4KPC9nPgo8ZGVmcz4KPGZpbHRlciBpZD0iZmlsdGVyMF9kXzBfNTQiIHg9IjIuNSIgeT0iNy41IiB3aWR0aD0iMjAiIGhlaWdodD0iMTciIGZpbHRlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIj4KPGZlRmxvb2QgZmxvb2Qtb3BhY2l0eT0iMCIgcmVzdWx0PSJCYWNrZ3JvdW5kSW1hZ2VGaXgiLz4KPGZlQ29sb3JNYXRyaXggaW49IlNvdXJjZUFscGhhIiB0eXBlPSJtYXRyaXgiIHZhbHVlcz0iMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMTI3IDAiIHJlc3VsdD0iaGFyZEFscGhhIi8+CjxmZU9mZnNldCBkeT0iNCIvPgo8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+CjxmZUNvbG9yTWF0cml4IHR5cGU9Im1hdHJpeCIgdmFsdWVzPSIwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwLjAyIDAiLz4KPGZlQmxlbmQgbW9kZT0ibm9ybWFsIiBpbjI9IkJhY2tncm91bmRJbWFnZUZpeCIgcmVzdWx0PSJlZmZlY3QxX2Ryb3BTaGFkb3dfMF81NCIvPgo8ZmVCbGVuZCBtb2RlPSJub3JtYWwiIGluPSJTb3VyY2VHcmFwaGljIiBpbjI9ImVmZmVjdDFfZHJvcFNoYWRvd18wXzU0IiByZXN1bHQ9InNoYXBlIi8+CjwvZmlsdGVyPgo8cGF0aCBpZD0ic3Ryb2tlMF8wXzU0IiBkPSJNMTAuODUgMTZDMTAuNzA0MSAxNiAxMC41NjQzIDE1LjkzOTkgMTAuNDYxMSAxNS44MzI3TDcuMTYxMDggMTIuNDA0QzYuOTQ2MzEgMTIuMTgwOCA2Ljk0NjMxIDExLjgxOTEgNy4xNjEwOCAxMS41OTZDNy4zNzU4NiAxMS4zNzI4IDcuNzI0MTUgMTEuMzcyOCA3LjkzODc5IDExLjU5NkwxMC44NSAxNC42MjA2TDE3LjA2MTIgOC4xNjczNkMxNy4yNzYgNy45NDQyMSAxNy42MjQzIDcuOTQ0MjEgMTcuODM4OSA4LjE2NzM2QzE4LjA1MzcgOC4zOTA1IDE4LjA1MzcgOC43NTIzNiAxNy44Mzg5IDguOTc1NTFMMTEuMjM4OCAxNS44MzI3QzExLjEzNTcgMTUuOTM5OSAxMC45OTU5IDE2IDEwLjg1IDE2WiIvPgo8L2RlZnM+Cjwvc3ZnPgo=")}.consent input[aria-invalid=true]{outline:1px solid var(--red);outline-offset:-2px;border-radius:5px}.textbutton{border:0;padding:0;background:none;color:#006fee;text-align:left}.textbutton:hover{text-decoration:underline}.legal{text-decoration:none;display:inline}.textbutton:disabled{color:var(--muted);text-decoration:none}.action{margin-top:24px;display:grid;gap:12px}.primary,.secondary{width:100%;min-height:56px;border:0;border-radius:8px;padding:12px 16px;text-align:center}.primary{background:var(--blue);color:white}.primary:hover:not(:disabled){background:#005fd1}.primary:disabled{opacity:.55}.secondary{background:var(--gray)}.secondary:hover{background:#e8ebf0}.alternative{background:var(--surface)}
+.otp{display:grid;gap:8px;animation:open .2s ease-out;scroll-margin-top:16px}.otp p{margin:0}.otp .otp-input{position:relative;margin-top:16px}.otp .otp-input input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:text}.cells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.cell{height:56px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;font-size:20px}.otp-input:focus-within .cell.current{border-color:#777}.cell.current:empty:after{content:"";height:24px;width:1px;background:currentColor;display:none}.otp-input:focus-within .cell.current:empty:after{display:block}.otp-input.bad .cell{border-color:var(--red);color:var(--red)}@keyframes open{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;scroll-behavior:auto!important}}.spinner{font-size:14px;color:var(--muted)}.notice{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:var(--gray);font:14px/16px var(--font)}.notice .ico{width:32px;height:32px;flex:none}.notice.warn .ico{background:#f4dce1}.notice.info .ico{background:#e0eafb}.ico{display:grid;place-items:center;flex:none;border-radius:8px}.ico img{width:20px;height:20px}
+.choices{border:0;padding:0;margin:24px 0 0;display:grid;gap:12px}.choices legend{padding:0;margin-bottom:12px;font:14px/16px var(--font);color:var(--muted)}.choices label{display:flex;align-items:center;gap:12px;cursor:pointer}.choices input{background-image:url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSIyNHB4L1JhZGlvT24iPgo8Y2lyY2xlIGlkPSJTaGFwZSIgY3g9IjEyIiBjeT0iMTIiIHI9IjExLjUiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNDOEM3Q0MiLz4KPGNpcmNsZSBpZD0iUmFkaW8iIGN4PSIxMiIgY3k9IjEyIiByPSI0IiBmaWxsPSJ3aGl0ZSIvPgo8L2c+Cjwvc3ZnPgo=")}.choices input:checked{background-image:url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSIyNHB4L1JhZGlvT24iPgo8Y2lyY2xlIGlkPSJTaGFwZSIgY3g9IjEyIiBjeT0iMTIiIHI9IjEyIiBmaWxsPSIjMDA2REYwIi8+CjxnIGlkPSJSYWRpbyIgZmlsdGVyPSJ1cmwoI2ZpbHRlcjBfZF8wXzE2OSkiPgo8Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSI0IiBmaWxsPSJ3aGl0ZSIvPgo8L2c+CjwvZz4KPGRlZnM+CjxmaWx0ZXIgaWQ9ImZpbHRlcjBfZF8wXzE2OSIgeD0iNCIgeT0iOCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiBmaWx0ZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIGNvbG9yLWludGVycG9sYXRpb24tZmlsdGVycz0ic1JHQiI+CjxmZUZsb29kIGZsb29kLW9wYWNpdHk9IjAiIHJlc3VsdD0iQmFja2dyb3VuZEltYWdlRml4Ii8+CjxmZUNvbG9yTWF0cml4IGluPSJTb3VyY2VBbHBoYSIgdHlwZT0ibWF0cml4IiB2YWx1ZXM9IjAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDEyNyAwIiByZXN1bHQ9ImhhcmRBbHBoYSIvPgo8ZmVPZmZzZXQgZHk9IjQiLz4KPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMiIvPgo8ZmVDb2xvck1hdHJpeCB0eXBlPSJtYXRyaXgiIHZhbHVlcz0iMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMC4wMiAwIi8+CjxmZUJsZW5kIG1vZGU9Im5vcm1hbCIgaW4yPSJCYWNrZ3JvdW5kSW1hZ2VGaXgiIHJlc3VsdD0iZWZmZWN0MV9kcm9wU2hhZG93XzBfMTY5Ii8+CjxmZUJsZW5kIG1vZGU9Im5vcm1hbCIgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iZWZmZWN0MV9kcm9wU2hhZG93XzBfMTY5IiByZXN1bHQ9InNoYXBlIi8+CjwvZmlsdGVyPgo8L2RlZnM+Cjwvc3ZnPgo=")}.textframe{margin-top:24px}.textframe textarea{padding:12px 19px 24px;line-height:20px;resize:none;min-height:72px;max-height:320px}.textframe textarea:not(:placeholder-shown),.textframe textarea:focus{padding-top:28px}.textframe label{top:8px}.counter{position:absolute;right:19px;bottom:15px;pointer-events:none}.files{margin-top:24px}.files h3{margin:0 0 12px;font:14px/16px var(--font);color:var(--muted)}.pick{display:flex;align-items:center;gap:12px;position:relative;color:#006fee;border:1px dashed #bfc1c9;border-radius:12px;min-height:74px;padding:16px;cursor:pointer}.pick .ico{width:40px;height:40px;background:#dceafd}.pick[aria-disabled=true]{opacity:.55;cursor:default}.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:inherit}.filehint{margin:8px 0 0;overflow-wrap:anywhere}.filelist{display:grid;gap:8px;list-style:none;padding:0;margin:12px 0 0}.file{display:flex;align-items:center;gap:12px;min-height:64px;background:var(--gray);border-radius:12px;padding:12px}.file .ico{width:40px;height:40px;background:#d6eeea}.file.pending .ico{background:#e6e9f1}.file.failed .ico{background:#f4dce1}.filename{overflow-wrap:anywhere;line-height:18px}.filemain{flex:1;min-width:0}.file small{color:var(--muted);font-size:14px}.file.failed small{color:#bc293b}.iconbutton{border:0;background:none;padding:4px;border-radius:6px;min-width:32px;min-height:32px}.iconbutton:hover{background:#e3e5e9}.files-count{font-size:14px;line-height:16px;margin:12px 0 0}.uploads .notice{margin-top:8px}
+.success{text-align:center}.success .circle{display:grid;place-items:center;width:56px;height:56px;margin:16px auto 24px;border-radius:50%;background:#dbf2ee}.success p{margin:8px 0 24px;color:var(--sub);overflow-wrap:anywhere}.support{margin:12px 8px 0;border-radius:16px;background:#eff2f6;padding:20px;scroll-margin-top:16px}.support h2{font-size:20px;margin-top:0}.support p{margin:0 0 12px}.support a{color:var(--blue)}.support button{margin-top:12px}
+.toolkit{margin:16px 8px;padding:16px;background:#f6f7fa;border:1px solid #e1e6ef;border-radius:16px;color:#303b50}.toolkit summary{cursor:pointer;font-weight:600}.guide p,.guide li{font-size:14px;line-height:20px}.guide p{margin:12px 0}.guide a{color:#075dcc}.guide h2{font-size:18px;margin:20px 0 8px}.demo-buttons{display:flex;flex-wrap:wrap;gap:8px}.demo-buttons button,.qa select{padding:8px;border:1px solid #bdc9de;border-radius:8px;background:#fff;color:#194479;font-size:13px}.qa{display:grid;gap:8px;margin:12px 0;font-size:14px}.qa label{display:grid;gap:4px}.qa select{width:100%}.tag{display:inline-block;padding:4px 8px;background:#e6ecf8;border-radius:6px;font-size:12px;color:#345277}.qa-status{color:#365475}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}dialog{border:0;border-radius:16px;padding:24px;max-width:min(360px,calc(100% - 32px));color:var(--ink)}dialog::backdrop{background:#0007}dialog p{margin:0 0 16px}dialog h2{margin:0 0 12px;font-size:20px}
+@media(max-width:340px){.cells{gap:6px}.card{padding-left:12px;padding-right:12px}.file{gap:6px}.iconbutton{padding:2px}}
+
+html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
+body{background:#fff}
+.workspace{width:100%;max-width:1400px;container:prototype / inline-size;margin-inline:auto}
+.screen{max-width:452px;margin:8px auto;padding-inline:8px}
+.toolkit{max-width:600px;margin:16px auto;width:calc(100% - 16px)}
+.urgent{display:none}.viewport-hint{margin:0!important;color:#56667d}
+@container prototype (max-width:340px){
+.cells{gap:6px}.card{padding-left:12px;padding-right:12px}.file{gap:6px}.iconbutton{padding:2px}
+}
+@container prototype (min-width:768px){
+.screen{max-width:none;margin:0;padding:16px 60px 64px}
+.shell{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:32px;padding:40px;border-radius:32px;background:#f2f5f9}
+.hero{padding:0;margin:0;min-width:0;min-height:106px}
+.hero h1{font-size:44px;line-height:50px;letter-spacing:-.44px;margin-bottom:16px;font-weight:500}
+.hero>p{font-size:16px;line-height:20px;max-width:100%}
+.steps{gap:16px;min-width:0}
+.card{padding:36px}
+.card:has(.heading.inactive),.card:not(form):has(.heading:not(.inactive)){padding-block:28px}
+.heading h2,.success h2{font-size:24px;line-height:28px;letter-spacing:-.24px;font-weight:500}
+.heading p{line-height:16px}
+.fields,.consent,.action,.choices,.textframe,.files{margin-top:32px}
+.support{margin-inline:0}
+}
+@container prototype (min-width:1024px){
+.screen{padding-inline:clamp(52px,calc(13.829787cqw - 89.617021px),104px)}
+.shell{grid-template-columns:minmax(0,clamp(360px,calc(38.297872cqw - 32.170213px),504px)) minmax(0,1fr);column-gap:clamp(40px,calc(4.255319cqw - 3.574468px),56px);padding:clamp(40px,calc(2.127659cqw + 18.212766px),48px);min-height:756px}
+.urgent{display:grid;gap:8px;margin-top:48px;color:var(--muted);font-size:14px;line-height:16px}
+.urgent p{margin:0;color:inherit}
+.urgent a{width:max-content;max-width:100%;font-size:24px;line-height:28px;letter-spacing:-.24px;color:var(--ink);font-weight:500;text-decoration:none}
+.urgent a:hover{text-decoration:underline}
+}
+@container prototype (min-width:1400px){
+.screen{padding-bottom:72px}
+.shell{border-radius:24px}
+.hero h1{font-size:64px;line-height:64px;letter-spacing:-1.28px;margin-bottom:16px}
+}
+
+html{scroll-padding-top:16px}
+.preview-viewport{width:100%;overflow:clip;display:flow-root}
+.preview-viewport .workspace{transform-origin:top left;margin:0 auto}
+/* Demo controls use the same surfaces, text and corner radii as the form. */
+.toolkit{width:min(760px,calc(100% - 32px));max-width:none;margin:12px auto 4px;padding:8px;
+  color:var(--ink);background:var(--surface);border:0;border-radius:24px}
+.demo-card{background:var(--card);border-radius:16px;padding:16px 20px}
+.demo-widths{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px}
+.layout-label,.layout-status{margin:0}
+.layout-label{color:var(--sub);font:500 14px/16px var(--font)}
+.layout-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:4px;background:var(--gray);border-radius:8px;max-width:352px}
+.layout-tabs button{min-height:32px;border:0;border-radius:8px;background:transparent;color:var(--ink);padding:4px 2px;font:14px/16px var(--font);white-space:nowrap}
+.layout-tabs button:hover{background:#e8ebf0}
+.layout-tabs button[aria-selected="true"]{background:var(--blue);color:#fff;font-weight:600}
+.layout-status{color:var(--sub);font:12px/16px var(--font);font-variant-numeric:tabular-nums}
+.demo-main{display:grid;grid-template-columns:1fr minmax(0,376px);align-items:center;gap:16px;padding-top:12px;margin-top:12px;border-top:1px solid var(--line)}
+.demo-main h2{margin:0;font:500 20px/24px var(--font);letter-spacing:-.3px}
+.demo-scenario{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;color:var(--sub);font:14px/16px var(--font)}
+.demo-card select{width:100%;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:8px 12px;font:14px/20px var(--font);text-overflow:ellipsis}
+.demo-card select:hover{border-color:#b8b8b8}
+.demo-extra{margin-top:8px}
+.demo-extra summary{width:fit-content;color:var(--blue);font:14px/20px var(--font)}
+.demo-extra summary:hover{text-decoration:underline}
+.demo-extra .guide{margin-top:12px;padding:12px;border-radius:12px;background:var(--surface)}
+.demo-extra .guide p{margin:0 0 12px;color:var(--sub)}
+.demo-extra .qa{margin-bottom:0}
+.demo-extra .qa label{color:var(--sub)}
+.demo-extra .demo-buttons button{padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:14px/20px var(--font)}
+.demo-extra .demo-buttons button:hover{background:var(--gray)}
+.qa-status{color:var(--sub);font:14px/20px var(--font);margin:8px 0 0}.qa-status:empty{margin:0}
+@media(max-width:680px){
+.demo-widths{grid-template-columns:auto 1fr;gap:8px}
+.layout-tabs{grid-column:1/-1;grid-row:2;max-width:none}
+.layout-status{text-align:right}
+}
+@media(max-width:560px){
+.toolkit{width:calc(100% - 16px)}
+.demo-card{padding:12px 16px}
+.demo-main{grid-template-columns:minmax(0,1fr);gap:8px}
+}
+@media(max-width:360px){
+.demo-scenario{grid-template-columns:minmax(0,1fr);gap:4px}
+.layout-tabs button{font-size:13px}
+}
+
+/* Figma: «Форма обратной связи · на показ». */
+:root{--surface:#f2f5f9;--card:#fff;--ink:#2a2a2a;--sub:#525252;--muted:#808080;--line:#e5e5e5;--blue:#006df0;--red:#d72d40;--gray:#f4f4f5}
+.hero h1{font-weight:500;letter-spacing:-.02em}
+.card{min-width:0}
+.heading{min-height:32px}.heading h2{font-weight:500}
+.fieldbox{gap:4px}.fieldbox small{line-height:16px}
+.field input:disabled,.textframe textarea:disabled{opacity:1;-webkit-text-fill-color:var(--ink)}
+#contact .consent{row-gap:0}
+#contact:has(.otp) .action{gap:0}
+.otp{display:grid;grid-template-rows:1fr;gap:0;animation:none}
+.otp.reveal{animation:otp-reveal .2s ease-out}
+.otp-body{min-height:0;display:grid;gap:8px}
+.otp-caption{display:flex;flex-wrap:wrap;column-gap:8px;row-gap:4px}
+.otp .otp-input{margin:16px 0 0}
+.otp-input input:disabled{cursor:default}
+.otp-input.frozen .cell{background:#f4f4f5;border-color:#c8c7cc}
+.otp-input:has(input:disabled):not(.frozen) .cell{border-color:#808080}
+.otp .notice{margin-top:16px}
+.spinner{display:flex;gap:8px;align-items:center;min-height:20px}
+.spinner img{width:20px;height:20px}
+.spin,.button-loader{animation:loader-spin .8s linear infinite}
+.primary[aria-busy=true]{opacity:1;background:var(--blue);display:grid;place-items:center;padding:12px}
+.primary .button-loader{width:24px;height:24px}
+@keyframes loader-spin{to{transform:rotate(360deg)}}
+@keyframes otp-reveal{from{grid-template-rows:0fr;opacity:0}to{grid-template-rows:1fr;opacity:1}}
+.otp.reveal .otp-body{overflow:hidden}.otp.reveal input{outline-offset:-2px}
+.notice{color:var(--ink)}
+.notice .ico{border-radius:50%}
+.notice.caution .ico{background:#f5e9d1}
+.notice.warn .ico{background:#f4dce1}
+.textframe{display:grid;gap:8px;padding:11px 19px;min-height:74px}
+.textframe label,.textframe .counter{position:static;opacity:1;line-height:10px}
+.textframe textarea,.textframe textarea:focus,.textframe textarea:not(:placeholder-shown){padding:0;min-height:20px;max-height:320px}
+.textframe .counter{justify-self:end;color:#8a8b92}
+.textframe.bad .counter{color:var(--red)}
+#messageError,#kindError{color:var(--red);font-size:12px;line-height:14px}
+#messageError{margin-top:8px}
+.choices:has(#kindError:not([hidden])) input{filter:sepia(1) saturate(8) hue-rotate(308deg)}
+.uploads .notice{margin:0 0 12px}
+.pick[aria-disabled=true]{opacity:1;border-style:solid;border-color:#e5e5e5;background:var(--gray);color:var(--muted)}
+.pick[aria-disabled=true] .ico{background:#ebebed}
+.pick small{display:block;font:14px/16px var(--font);margin-top:4px}
+.file.pending .ico{background:#fff}
+.filelist{margin-top:8px}
+.success{display:grid;align-items:center;justify-items:center;gap:24px;padding:40px 16px 24px}
+.success .circle{margin:0;background:#e0f4ef}
+.success .circle img{width:32px;height:32px}
+.success h2{font-size:20px;line-height:24px;font-weight:500}
+.success p{margin:8px 0 0}
+@container prototype (min-width:768px){
+  .screen{padding-block:16px}
+  .card.step-complete{padding:24px 16px}
+  .card.step-pending{padding:28px 36px}
+  .has-success{min-height:0}
+  .card.success{padding:40px 16px 24px}
+  .success h2{font-size:20px;line-height:24px}
+  .mobile-break{display:none}
+}
+@container prototype (min-width:768px) and (max-width:1023px){
+  .step-complete .heading h2{font-size:20px;line-height:24px}
+}
+@container prototype (max-width:767px){
+  .step-pending .heading>div{max-width:224px}
+  .step-complete .heading{min-height:60px}
+}
+/* December 7 design sync: errors, notice placement and fixed-width cards. */
+.fieldbox.bad .field,.textframe.bad{border-color:transparent;background:#ffe8eb}
+.fieldbox.bad small,.error,#kindError,#messageError{color:var(--red)}
+.fieldbox small{line-height:14px}
+.notice{padding-right:16px}
+.notice span:last-child{min-width:0;overflow-wrap:anywhere}
+#contact .contact-notice{margin-top:12px}
+.textframe{padding:12px 19px;gap:4px}
+.textframe label{display:block;font:12px/16px var(--font)}
+.textframe:has(textarea:placeholder-shown:not(:focus)) label{visibility:hidden}
+.textframe:has(textarea:placeholder-shown:not(:focus)){grid-template-rows:0 auto auto}
+.textframe textarea{padding:0!important}
+.textframe textarea::placeholder{color:#85858c}
+.textframe .counter{line-height:14px}
+.choices{min-width:0}
+.filehint{font-size:12px;line-height:14px}
+#support a{display:inline-block}
+@container prototype (min-width:768px){
+#contact .consent,#contact .action{margin-top:32px}
+}
+@container prototype (max-width:767px){
+.screen{width:calc(100% - 16px);padding-inline:0}
+.step-pending .heading{min-height:60px}
+}
+/* Contextual controls belong to the current demo step, not the form itself. */
+.demo-extra .guide{display:grid;gap:8px}
+.demo-extra .guide #demoStepHint{margin:0;color:var(--sub)}
+.demo-step-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.demo-step-head h3{margin:0;color:var(--ink);font:600 14px/20px var(--font)}
+.demo-reset{flex:none;border:0;padding:4px;background:none;color:var(--blue);font:14px/20px var(--font)}
+.demo-reset:hover{text-decoration:underline}
+.demo-extra .qa{margin:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,216px),1fr));align-items:end}
+.demo-extra .qa label{font:14px/20px var(--font)}
+@media(max-width:410px){.demo-step-head{align-items:flex-start}}
+</style></head>
+<body><aside class="toolkit" aria-labelledby="demoTitle"><div class="demo-card">
+<div class="demo-widths"><p class="layout-label" id="layoutLabel">Адаптив</p><div class="layout-tabs" role="tablist" aria-labelledby="layoutLabel">
+<button type="button" role="tab" id="width-auto" data-width="0" aria-selected="true" aria-controls="previewPanel" tabindex="0">Авто</button>
+<button type="button" role="tab" id="width-1400" data-width="1400" aria-selected="false" aria-controls="previewPanel" tabindex="-1">1400 px</button><button type="button" role="tab" id="width-1024" data-width="1024" aria-selected="false" aria-controls="previewPanel" tabindex="-1">1024 px</button><button type="button" role="tab" id="width-768" data-width="768" aria-selected="false" aria-controls="previewPanel" tabindex="-1">768 px</button><button type="button" role="tab" id="width-375" data-width="375" aria-selected="false" aria-controls="previewPanel" tabindex="-1">375 px</button>
+</div><p class="layout-status" id="layoutStatus" role="status"></p></div>
+<div class="demo-main"><h2 id="demoTitle">Режим демонстрации</h2><label class="demo-scenario" for="preset"><span>Открыть сценарий</span><select id="preset"><option value="">Выберите сценарий</option><optgroup label="Контактные данные"><option value="empty">1.0 · Начальный экран</option><option value="invalid">1.1 · Ошибки заполнения</option><option value="invalidAlert">1.2 · Ошибки с общим уведомлением</option><option value="valid">1.3 · Данные заполнены</option><option value="smsLoading">1.4 · Отправляем СМС</option><option value="smsFail">1.5 · СМС не отправлено</option></optgroup><optgroup label="Подтверждение номера"><option value="otp">2.0 · Код отправлен</option><option value="otpInput">2.1 · Ввод кода</option><option value="otpVerify">2.2 · Проверка кода</option><option value="badOtp">2.3 · Неверный код</option><option value="resend">2.4 · Повтор СМС</option><option value="resendFail">2.5 · Не удалось отправить новый код</option><option value="verifyFail">2.6 · Не удалось проверить код</option><option value="lockedOtp">2.7 · Попытки закончились</option><option value="expired">2.8 · Код истёк</option></optgroup><optgroup label="Обращение"><option value="request">3.0 · Шаг «Обращение»</option><option value="reqInvalid">3.1 · Не заполнены тип и текст</option><option value="textLimit">3.2 · Превышен лимит текста</option><option value="requestReady">3.3 · Заполнено без файлов</option></optgroup><optgroup label="Файлы"><option value="checking">4.0 · Файлы проверяются</option><option value="checkingWarn">4.0.1 · Отправка во время проверки</option><option value="checked">4.1 · Файлы проверены</option><option value="fileBatch">4.2 · Добавили ещё файлы</option><option value="fileErrors">4.3 · Ошибки файлов</option><option value="fileErrorsWarn">4.3.1 · Отправка с ошибками файлов</option><option value="fileOverflow">4.4 · Выбрали больше пяти</option><option value="maxFiles">4.5 · Пять файлов</option><option value="lowFiles">4.6 · Осталось две проверки</option><option value="noChecks">4.7 · Проверки закончились</option></optgroup><optgroup label="Отправка обращения"><option value="sending">5.0 · Отправка</option><option value="success">5.1 · Успех</option><option value="requestFail">5.2 · Ошибка отправки</option><option value="retryOtp">5.3 · Код для повтора</option><option value="retrySmsFail">5.4 · Сбой отправки нового кода</option><option value="retryVerifyFail">5.5 · Сбой проверки нового кода</option><option value="retryWrong">5.6 · Неверный код при повторе</option><option value="locked">5.7 · Попытки закончились</option></optgroup></select></label></div>
+<details class="demo-extra" id="panel" open>
+<summary>Дополнительные настройки</summary>
+<div class="guide">
+  <div class="demo-step-head"><h3 id="demoStep">Шаг 1 · Контактные данные</h3><button id="reset" class="demo-reset" type="button">Начать заново</button></div>
+  <p id="demoStepHint"></p>
+  <div class="demo-buttons" id="demoContact" hidden><button id="sample" type="button">Заполнить тестовыми данными</button></div>
+  <div class="qa" id="demoResponses" hidden>
+    <label id="demoSms">Следующая отправка СМС<select id="smsResult"><option value="ok">Код отправлен</option><option value="fail">Ошибка сервиса</option></select></label>
+    <label id="demoVerify">Следующая проверка кода<select id="verifyResult"><option value="ok">Проверить код</option><option value="fail">Ошибка сервиса</option></select></label>
+    <label id="demoFileResult">Следующая проверка файлов<select id="fileResult"><option value="ok">Успех</option><option value="fail">Файл не удалось сохранить</option><option value="archive">Архив зашифрован</option></select></label>
+    <label id="demoSend">Следующая отправка обращения<select id="sendResult"><option value="ok">Успешно</option><option value="fail">Ошибка сервиса</option></select></label>
+  </div>
+  <div class="demo-buttons" id="demoActions" hidden><button type="button" id="demoFile">Добавить тестовый файл</button><button type="button" id="finishFiles">Завершить проверку файлов</button><button type="button" id="expireOtp">Просрочить код</button></div>
+</div></details><p id="qaStatus" class="qa-status" role="status"></p></div></aside>
+<div id="previewPanel" class="preview-viewport" role="tabpanel" aria-labelledby="width-auto"><main class="workspace" id="workspace"><div class="screen"><div class="shell"><header class="hero"><h1>Обратная связь</h1><p>Задайте вопрос, поделитесь пожеланием или оставьте жалобу на продукты и сервисы БКС</p><div class="urgent"><p>Срочный вопрос? Позвоните</p><a href="tel:+78005001618">8 800 500-16-18</a><p>Бесплатно по России</p></div></header>
+<div id="ui" class="steps"></div></div><section id="support" class="support" tabindex="-1" hidden><h2>Как направить обращение</h2><p>Срочный вопрос? Позвоните. Бесплатно по России.</p><a href="tel:+78005001618">8 800 500-16-18</a></section></div>
+</main></div>
+<dialog id="legal"><h2 id="legalTitle">Документ</h2><p>В демо документ не открывается. Подключить согласованный URL при реализации.</p><form method="dialog"><button class="secondary">Закрыть</button></form></dialog>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), ui=$('#ui'), qa=$('#qaStatus');
+const allowed='pdf,jpg,png,doc,docx,xls,xlsx,zip,rar,mp4,jpeg,txt,html,eml,sig,har'.split(',');
+const sizeLimit=25e6, chatLimit=2000, duration=30000, demoFileDuration=12000;
+let epoch=0, seq=0, s;
+const clean=()=>({stage:'contact',name:'',phone:'',email:'',consent:false,touched:{},tried:false,contactAlert:false,otp:'',otpMode:'first',otpError:'',resendAt:0,attempts:3,fileAttempts:10,kind:'',message:'',appealTried:false,files:[],notice:'',fileNotice:'',smsError:false,retry:false});
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function icon(key,cls=''){return '<img class="'+cls+'" src="'+icons[key]+'" alt="">';}
+const icons={verify:'data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJJY29uIC8gbG9hZGVyIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTEwIDIuNUMxNC4xNDE3IDIuNSAxNy41IDUuODU4MzMgMTcuNSAxMEMxNy41IDE0LjE0MTcgMTQuMTQxNyAxNy41IDEwIDE3LjVDNS44NTgzMyAxNy41IDIuNSAxNC4xNDE3IDIuNSAxMCIgc3Ryb2tlLXdpZHRoPSIxLjI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iIzAwNkRGMCIvPgo8L2c+Cjwvc3ZnPgo=',file:'data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJJY29uIC8gbG9hZGVyIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTEwIDIuNUMxNC4xNDE3IDIuNSAxNy41IDUuODU4MzMgMTcuNSAxMEMxNy41IDE0LjE0MTcgMTQuMTQxNyAxNy41IDEwIDE3LjVDNS44NTgzMyAxNy41IDIuNSAxNC4xNDE3IDIuNSAxMCIgc3Ryb2tlLXdpZHRoPSIxLjI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iIzAwNkRGMCIvPgo8L2c+Cjwvc3ZnPgo=',button:'data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiB2aWV3Qm94PSIwIDAgMzIgMzIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJpY29ucyI+CjxtYXNrIGlkPSJzdHJva2UwXzBfNDQiIGZpbGw9IndoaXRlIj4KPHBhdGggZD0iTTE1Ljk5OTkgMzJDNy4xNjM0IDMyIC0zLjg2MjU2ZS0wNyAyNC44MzY2IDAgMTZDMy44NjI1NmUtMDcgNy4xNjM0OSA3LjE2MzQgNS45OTQ5NGUtMDUgMTUuOTk5OSA2LjAzMzU3ZS0wNUMyNC44MzY0IDYuMDcyMTllLTA1IDMxLjk5OTggNy4xNjM0OSAzMS45OTk4IDE2QzMxLjk5OTggMjQuODM2NiAyNC44MzY0IDMyIDE1Ljk5OTkgMzJaTTE1Ljk5OTkgNS43NjAwNUMxMC4zNDQ1IDUuNzYwMDUgNS43NTk5NiAxMC4zNDQ2IDUuNzU5OTYgMTZDNS43NTk5NiAyMS42NTU0IDEwLjM0NDUgMjYuMjQgMTUuOTk5OSAyNi4yNEMyMS42NTUzIDI2LjI0IDI2LjIzOTggMjEuNjU1NCAyNi4yMzk4IDE2QzI2LjIzOTggMTAuMzQ0NiAyMS42NTUzIDUuNzYwMDUgMTUuOTk5OSA1Ljc2MDA1WiIvPgo8L21hc2s+CjxwYXRoIGlkPSJFbGxpcHNlIDU2NCIgZD0iTTE1Ljk5OTkgMzJDNy4xNjM0IDMyIC0zLjg2MjU2ZS0wNyAyNC44MzY2IDAgMTZDMy44NjI1NmUtMDcgNy4xNjM0OSA3LjE2MzQgNS45OTQ5NGUtMDUgMTUuOTk5OSA2LjAzMzU3ZS0wNUMyNC44MzY0IDYuMDcyMTllLTA1IDMxLjk5OTggNy4xNjM0OSAzMS45OTk4IDE2QzMxLjk5OTggMjQuODM2NiAyNC44MzY0IDMyIDE1Ljk5OTkgMzJaTTE1Ljk5OTkgNS43NjAwNUMxMC4zNDQ1IDUuNzYwMDUgNS43NTk5NiAxMC4zNDQ2IDUuNzU5OTYgMTZDNS43NTk5NiAyMS42NTU0IDEwLjM0NDUgMjYuMjQgMTUuOTk5OSAyNi4yNEMyMS42NTUzIDI2LjI0IDI2LjIzOTggMjEuNjU1NCAyNi4yMzk4IDE2QzI2LjIzOTggMTAuMzQ0NiAyMS42NTUzIDUuNzYwMDUgMTUuOTk5OSA1Ljc2MDA1WiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2U9IndoaXRlIiBzdHJva2Utb3BhY2l0eT0iMC4zIiBtYXNrPSJ1cmwoI3N0cm9rZTBfMF80NCkiLz4KPHBhdGggaWQ9IkVsbGlwc2UgNTU5IChTdHJva2UpIiBkPSJNMTYuMTExMiA1Ljc1OTY1TDE2LjExNDQgNS43NTk2OUMxNy45NzQ0IDUuNzgwNDQgMTkuNzkzNyA2LjMwNzQ5IDIxLjM3NjkgNy4yODQyNkMyMi45NjA5IDguMjYxNTkgMjQuMjQ4NyA5LjY1MjE4IDI1LjEwMTYgMTEuMzA2NUMyNS45NTQ1IDEyLjk2MDkgMjYuMzQwNCAxNC44MTY1IDI2LjIxNzggMTYuNjczN0MyNi4wOTUxIDE4LjUzMSAyNS40Njg2IDIwLjMxOTcgMjQuNDA1NiAyMS44NDc1TDI5LjEzMzYgMjUuMTM3M0MzMC43Mzg3IDIyLjgzMDUgMzEuNzA2OSAyMC4xNDMxIDMxLjk0MzIgMTcuMzQ2MkMzMS45NTE0IDE3LjI0ODcgMzEuOTU4OCAxNy4xNTEgMzEuOTY1MiAxNy4wNTMyQzMyLjE1NjggMTQuMTUxMyAzMS41NTM5IDExLjI1MiAzMC4yMjEyIDguNjY3MDNDMjguODg4NSA2LjA4MjA5IDI2Ljg3NjQgMy45MDkyNyAyNC40MDEzIDIuMzgyMkMyNC4zMTc5IDIuMzMwNzQgMjQuMjM0MSAyLjI4MDA5IDI0LjE0OTkgMi4yMzAyM0MyMS43MzUxIDAuODAwOTA1IDE4Ljk4NTIgMC4wMzA4OTM0IDE2LjE3NTkgMi40NzY2NWUtMDVMMTYuMTczNiAwTDE2LjExMTIgNS43NTk2NVoiIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBmaWxsPSJ3aGl0ZSIvPgo8L2c+Cjwvc3ZnPgo=',warn:'data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJJY29uIC8gYWxlcnQiPgo8cGF0aCBpZD0iVmVjdG9yIiBkPSJNMTAgNi42NjY2N1YxMCIgc3Ryb2tlLXdpZHRoPSIxLjI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iI0ZGQTMwMCIvPgo8cGF0aCBpZD0iVmVjdG9yXzIiIGQ9Ik0xMCAxMy4zMzMzSDEwLjAwODMiIHN0cm9rZS13aWR0aD0iMS4yNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiNGRkEzMDAiLz4KPGNpcmNsZSBpZD0iRWxsaXBzZSIgY3g9IjEwIiBjeT0iMTAiIHI9IjcuNzA4MzMiIHN0cm9rZS13aWR0aD0iMS4yNSIgc3Ryb2tlPSIjRkZBMzAwIi8+CjwvZz4KPC9zdmc+Cg==',disabled:'data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJJY29uIC8gdXBsb2FkIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTE3LjUgMTIuNVYxNS44MzMzQzE3LjUgMTYuNzUgMTYuNzUgMTcuNSAxNS44MzMzIDE3LjVINC4xNjY2N0MzLjI1IDE3LjUgMi41IDE2Ljc1IDIuNSAxNS44MzMzVjEyLjUiIHN0cm9rZS13aWR0aD0iMS4yNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiNDOEM3Q0MiLz4KPHBhdGggaWQ9IlZlY3Rvcl8yIiBkPSJNMTQuMTY2NyA2LjY2NjY3TDEwIDIuNUw1LjgzMzMzIDYuNjY2NjciIHN0cm9rZS13aWR0aD0iMS4yNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiNDOEM3Q0MiLz4KPHBhdGggaWQ9IlZlY3Rvcl8zIiBkPSJNMTAgMi41VjEyLjUiIHN0cm9rZS13aWR0aD0iMS4yNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiNDOEM3Q0MiLz4KPC9nPgo8L3N2Zz4K',check:'data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiB2aWV3Qm94PSIwIDAgMzIgMzIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJJY29uIC8gY2hlY2siPgo8cGF0aCBpZD0iVmVjdG9yIiBkPSJNMjYuNjY2NyA4TDEyIDIyLjY2NjdMNS4zMzMzMyAxNiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSIjMDBBNTgyIi8+CjwvZz4KPC9zdmc+Cg==',done:'data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJJY29uIC8gY2hlY2siPgo8cGF0aCBpZD0iVmVjdG9yIiBkPSJNMTYuNjY2NyA1TDcuNSAxNC4xNjY3TDMuMzMzMzMgMTAiIHN0cm9rZS13aWR0aD0iMS4yNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiMwMEE1ODIiLz4KPC9nPgo8L3N2Zz4K',upload:'data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJJY29uIC8gdXBsb2FkIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTE3LjUgMTIuNVYxNS44MzMzQzE3LjUgMTYuNzUgMTYuNzUgMTcuNSAxNS44MzMzIDE3LjVINC4xNjY2N0MzLjI1IDE3LjUgMi41IDE2Ljc1IDIuNSAxNS44MzMzVjEyLjUiIHN0cm9rZS13aWR0aD0iMS4yNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiMwMDZERjAiLz4KPHBhdGggaWQ9IlZlY3Rvcl8yIiBkPSJNMTQuMTY2NyA2LjY2NjY3TDEwIDIuNUw1LjgzMzMzIDYuNjY2NjciIHN0cm9rZS13aWR0aD0iMS4yNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiMwMDZERjAiLz4KPHBhdGggaWQ9IlZlY3Rvcl8zIiBkPSJNMTAgMi41VjEyLjUiIHN0cm9rZS13aWR0aD0iMS4yNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiMwMDZERjAiLz4KPC9nPgo8L3N2Zz4K',cross:'data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJJY29uIC8geCI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xOCA2TDYgMTgiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iIzgwODA4MCIvPgo8cGF0aCBpZD0iVmVjdG9yXzIiIGQ9Ik02IDZMMTggMTgiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iIzgwODA4MCIvPgo8L2c+Cjwvc3ZnPgo=',alert:'data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJJY29uIC8gYWxlcnQiPgo8cGF0aCBpZD0iVmVjdG9yIiBkPSJNMTAgNi42NjY2N1YxMCIgc3Ryb2tlLXdpZHRoPSIxLjI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iI0Q3MkQ0MCIvPgo8cGF0aCBpZD0iVmVjdG9yXzIiIGQ9Ik0xMCAxMy4zMzMzSDEwLjAwODMiIHN0cm9rZS13aWR0aD0iMS4yNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiNENzJENDAiLz4KPGNpcmNsZSBpZD0iRWxsaXBzZSIgY3g9IjEwIiBjeT0iMTAiIHI9IjcuNzA4MzMiIHN0cm9rZS13aWR0aD0iMS4yNSIgc3Ryb2tlPSIjRDcyRDQwIi8+CjwvZz4KPC9zdmc+Cg==',retry:'data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJJY29uIC8gcmV0cnkiPgo8cGF0aCBpZD0iVmVjdG9yIiBkPSJNMyAxMkMzIDE2Ljk3IDcuMDMgMjEgMTIgMjFDMTYuOTcgMjEgMjEgMTYuOTcgMjEgMTJDMjEgNy4wMyAxNi45NyAzIDEyIDNDOS41IDMgNy4xIDQgNS4yNiA1Ljc0TDMgOCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSIjMDA2REYwIi8+CjxwYXRoIGlkPSJWZWN0b3JfMiIgZD0iTTMgM1Y4SDgiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iIzAwNkRGMCIvPgo8L2c+Cjwvc3ZnPgo='};
+const pFormat=v=>{let d=v.replace(/\D/g,'');if(d[0]==='7'||d[0]==='8')d=d.slice(1);d=d.slice(0,10);return d?'+7 '+d.slice(0,3)+(d.length>3?' '+d.slice(3,6):'')+(d.length>6?'-'+d.slice(6,8):'')+(d.length>8?'-'+d.slice(8):''):'';};
+function setDemo(){s.name='Анна Примерова';s.phone='+7 900 000-00-00';s.email='demo@example.com';s.consent=true;}
+function setAppeal(){s.kind='complaint';s.message='Тестовое обращение: хочу уточнить статус обработки запроса.';}
+function stage(to){if(s.stage!==to)qa.textContent='';s.stage=to;render();}
+function later(ms,fn){const t=epoch;setTimeout(()=>{if(t===epoch)fn();},ms);}
+function revealOtp(){const zone=$('#otpZone');if(zone&&!matchMedia('(prefers-reduced-motion: reduce)').matches){zone.classList.add('reveal');zone.addEventListener('animationend',e=>{if(e.target===zone)zone.classList.remove('reveal');},{once:true});}}
+const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+function focusTo(sel){requestAnimationFrame(()=>{const e=$(sel);if(e){e.focus({preventScroll:true});e.scrollIntoView({behavior:smooth(),block:'nearest'});}});}
+function info(label,sub,mark,off=false){return '<header class="heading'+(off?' inactive':'')+'"><span class="number" aria-hidden="true">'+(mark==='ok'?icon('check','white'):mark)+'</span><div><h2>'+label+'</h2>'+(sub?'<p>'+sub+'</p>':'')+'</div></header>';}
+function callout(msg,kind='warn'){return msg?'<div class="notice '+kind+'" role="status"><span class="ico">'+icon(kind==='caution'?'warn':'alert')+'</span><span>'+esc(msg)+'</span></div>':'';}
+function busy(label){return icon('button','button-loader')+'<span class="sr">'+label+'</span>';}
+const attemptsText=(n,noun='попытка')=>n===1?'Осталась 1 '+noun:'Осталось '+n+' '+(noun==='попытка'?'попытки':'попытки проверки файлов');
+const wrongCode=()=> 'Неверный код. '+attemptsText(s.attempts);
+const sendFailed=()=> 'Не удалось отправить обращение. Отправьте еще раз — пришлем новый код. '+attemptsText(s.attempts);
+const pendingFiles='Дождитесь, пока мы проверим файлы';
+const invalidFiles='Удалите файлы с ошибкой или загрузите их заново';
+const overflowFiles='Прикрепили 5 файлов — это максимум. Остальные не добавились';
+const invalidContact='Исправьте отмеченные ошибки, чтобы получить код';
+const newSmsFailure='Не удалось отправить новый код. Попробуйте ещё раз';
+const verificationFailure='Не удалось проверить код. Попробуйте ещё раз';
+const contactStages=['contact','smsLoading','otp','otpVerify','otpExpired','otpLocked','otpResend','otpResendFail','otpVerifyFail'];
+const retryStages=['retryOtp','retryVerify','retryExpired','retrySms','retryResend','retryResendFail','retryVerifyFail'];
+const otpStages=['otp','retryOtp'];
+const otpLockedMessage='Превышено количество попыток ввода кода. Попробуйте позже';
+
+function errorContact(k){const v=s[k].trim();if(k==='name')return !v?'Заполните поле':v.split(/\s+/).length<2?'Укажите имя и фамилию':'';if(k==='phone')return v.replace(/\D/g,'').length!==11?'Введите номер полностью':'';return !v?'Заполните поле':!(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))?'Проверьте адрес почты':'';}
+const labels={name:'ФИО',phone:'Мобильный телефон',email:'Электронная почта'};
+const hints={name:'',phone:'Отправим СМС с кодом подтверждения',email:'Сюда придет ответ на обращение'};
+function field(k,disabled){return '<div class="fieldbox" id="box-'+k+'"><div class="field"><input id="'+k+'" '+({name:'autocomplete="name" type="text"',phone:'autocomplete="tel" inputmode="tel" type="tel"',email:'autocomplete="email" inputmode="email" type="email"'}[k])+' aria-label="'+labels[k]+'" placeholder="'+labels[k]+'" value="'+esc(s[k])+'" aria-describedby="hint-'+k+'" '+(disabled?'disabled':'')+'><label for="'+k+'">'+labels[k]+'</label></div><small id="hint-'+k+'"></small></div>';}
+const blocked='Превышено количество попыток. Попробуйте позже или выберите другой способ связи';
+function contact(){
+const disabled=s.stage!=='contact';
+return '<form class="card" id="contact" novalidate>'+info('Контактные данные','',1)+'<div class="fields">'+['name','phone','email'].map(k=>field(k,disabled)).join('')+'</div><div class="consent"><input type="checkbox" id="consent" aria-label="Согласие на обработку персональных данных" aria-describedby="consent-docs consent-error" '+(s.consent?'checked ':'')+(disabled?'disabled':'')+'><div id="consent-docs"><label for="consent">Даю </label><a class="textbutton legal" href="#legal" data-doc="Согласие на обработку персональных данных">согласие на обработку персональных данных</a>, принимаю <a class="textbutton legal" href="#legal" data-doc="Политика конфиденциальности">политику конфиденциальности</a> и подтверждаю, что я владелец указанного номера телефона<span class="sr" id="consent-error" hidden>Подтвердите согласие</span></div></div><div class="action">'+(s.stage.startsWith('otp')?otpBlock(false):callout(s.smsError?'Не удалось отправить СМС. Попробуйте еще раз':'')+'<button class="primary" type="submit" '+(s.stage==='smsLoading'?'disabled aria-busy="true"':'')+'>'+(s.stage==='smsLoading'?busy('Отправляем СМС'):'Получить код')+'</button><div id="contactNotice" class="contact-notice" role="status" hidden>'+callout(invalidContact)+'</div>')+'</div></form>';
+}
+function otpBlock(retry){
+const lock=s.stage==='otpLocked',expired=s.stage.endsWith('Expired'),verify=s.stage.endsWith('Verify'),resending=s.stage.endsWith('Resend'),resendFail=s.stage.endsWith('ResendFail'),verifyFail=s.stage.endsWith('VerifyFail'),frozen=lock||expired||resendFail||resending||verifyFail;
+const caption=(retry&&!resendFail&&!verifyFail?'Чтобы отправить обращение, введите код из СМС на ':'Отправили код на ')+esc(s.phone);
+const edit=!retry&&!lock?'<button type="button" class="textbutton" id="editPhone" '+(verify||resending?'disabled':'')+'>Изменить номер</button>':'';
+const cells='<div class="otp-input'+(frozen?' frozen':'')+'" id="otp-wrap"><div class="cells" aria-hidden="true">'+Array.from({length:6},()=>'<span class="cell"></span>').join('')+'</div><input id="code" type="text" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*" aria-label="Код из СМС, шесть цифр" aria-describedby="otp-error" value="'+esc(frozen?'':s.otp)+'" '+(frozen||verify?'disabled':'')+'></div>';
+const status=verify?'<p class="spinner" role="status">'+icon('verify','spin')+'Проверяем код</p>':resending?'<p class="spinner" role="status">'+icon('verify','spin')+'Отправляем СМС</p>':lock?callout(otpLockedMessage):verifyFail?callout(verificationFailure)+'<button type="button" id="retryCode" class="textbutton">Повторить проверку</button>':(resendFail?callout(newSmsFailure):expired?callout('Время действия кода истекло. Запросите новый код','caution'):'')+'<button type="button" id="resend" class="textbutton"></button>';
+return '<div class="otp" id="otpZone" tabindex="-1"><div class="otp-body"><p class="otp-caption"><span>'+caption+'</span>'+edit+'</p>'+cells+'<p class="error" id="otp-error" role="status"></p>'+status+'</div></div>';}
+
+function uploadView(){
+const active=s.files.filter(f=>f.state!=='failed'), disabled=s.stage!=='request', full=active.length>=5, exhausted=s.fileAttempts<=0, cannot=disabled||full||exhausted;
+const title=exhausted?'Попытки проверки закончились':full?'Добавлено максимум файлов':'Выбрать файлы';
+const hint=exhausted?'Можно отправить обращение с проверенными файлами или без них':full?'Удалите файл, чтобы добавить другой':'';
+const warning=s.fileNotice?callout(s.fileNotice):!exhausted&&s.fileAttempts<=2?callout(attemptsText(s.fileAttempts,'попытка проверки файлов'),'caution'):'';
+return warning+'<label class="pick" aria-disabled="'+cannot+'"><span class="ico">'+icon(cannot?'disabled':'upload')+'</span><span>'+title+(hint?'<small>'+hint+'</small>':'')+'</span><input id="fileInput" type="file" aria-label="Выбрать файлы" multiple '+(cannot?'disabled':'')+'></label><p class="filehint">До 5 файлов по 25 МБ: '+allowed.join(', ')+'</p>'+
+(s.files.length?'<ul class="filelist">'+s.files.map(f=>'<li class="file '+f.state+'"><span class="ico">'+icon(f.state==='ok'?'done':f.state==='pending'?'file':'alert',f.state==='pending'?'spin':'')+'</span><div class="filemain"><div class="filename">'+esc(f.name)+'</div><small>'+esc(f.state==='ok'?'Проверен · '+mb(f.bytes)+' МБ':f.state==='pending'?(f.uploading?'Загружаем…':'Проверяем на вирусы…'):f.error)+'</small></div>'+(f.retry&&!disabled&&s.fileAttempts>0&&!full?'<button class="iconbutton" type="button" data-retry-file="'+f.id+'" aria-label="Повторить проверку: '+esc(f.name)+'">'+icon('retry')+'</button>':'')+(!disabled?'<button class="iconbutton" type="button" data-remove-file="'+f.id+'" aria-label="Удалить: '+esc(f.name)+'">'+icon('cross')+'</button>':'')+'</li>').join('')+'</ul><p class="files-count">'+active.length+' из 5 файлов · '+mb(active.reduce((sum,f)=>sum+f.bytes,0))+' из 125 МБ</p>':'');}
+function mb(n){return (Math.round(n/1e5)/10).toLocaleString('ru-RU');}
+function appeal(){
+const strict=s.stage==='sending'||s.stage==='locked', waiting=retryStages.includes(s.stage);
+return '<form class="card" id="appeal" novalidate>'+info('Обращение','',2)+'<fieldset class="choices" '+(strict||waiting?'disabled':'')+'><legend>Тип обращения</legend><label><input id="complaint" type="radio" name="kind" value="complaint" '+(s.kind==='complaint'?'checked':'')+'>Жалоба</label><label><input id="bank" type="radio" name="kind" value="bank" '+(s.kind==='bank'?'checked':'')+'>Вопрос по продуктам банка</label><p class="error" id="kindError" hidden>Выберите тип обращения</p></fieldset><div class="textframe" id="messageWrap"><label for="message">Текст обращения</label><textarea id="message" placeholder="Текст обращения" rows="1" aria-describedby="counter messageError" '+(strict||waiting?'disabled':'')+'>'+esc(s.message)+'</textarea><span id="counter" class="counter"></span></div><p class="error" id="messageError" hidden></p><section class="files"><h3>Файлы · необязательно</h3><div id="uploads" class="uploads">'+uploadView()+'</div></section><div class="action" id="appealAction">'+(s.stage==='locked'?callout(blocked)+'<button class="secondary alternative" type="button" id="alt">Другие способы связи</button>':waiting?(s.stage==='retrySms'?'<button class="primary" disabled aria-busy="true">'+busy('Отправляем СМС')+'</button>':otpBlock(true)):'<div id="appealNotice">'+callout(strict?'':s.notice)+'</div><button class="primary" type="submit" id="send" '+(strict?'disabled aria-busy="true"':'')+'>'+(s.stage==='sending'?busy('Отправляем обращение'):'Отправить обращение')+'</button>')+'</div></form>';}
+function syncDemoControls(){
+const contact=s.stage==='contact', firstCode=s.stage.startsWith('otp'), secondCode=retryStages.includes(s.stage);
+const code=firstCode||secondCode, request=s.stage==='request', sending=s.stage==='sending', success=s.stage==='success', locked=s.stage==='locked'||s.stage==='otpLocked', sendSms=s.stage==='smsLoading';
+const hasPending=request&&s.files.some(f=>f.state==='pending'), canAdd=request&&s.fileAttempts>0&&currentFiles()<5;
+const hasEditableCode=otpStages.includes(s.stage);
+const canResend=hasEditableCode||s.stage.endsWith('Expired')||s.stage.endsWith('ResendFail');
+const canVerify=hasEditableCode||s.stage.endsWith('VerifyFail');
+const toggles={
+demoContact:contact,
+demoSms:contact||canResend||request&&s.retry,
+demoVerify:canVerify,
+demoFileResult:canAdd,
+demoSend:request||secondCode&&!s.stage.endsWith('Verify'),
+demoFile:canAdd,
+finishFiles:hasPending,
+expireOtp:hasEditableCode
+};
+for(const [id,show] of Object.entries(toggles))$('#'+id).hidden=!show;
+$('#demoResponses').hidden=!(toggles.demoSms||toggles.demoVerify||toggles.demoFileResult||toggles.demoSend);
+$('#demoActions').hidden=!(toggles.demoFile||toggles.finishFiles||toggles.expireOtp);
+$('#demoStep').textContent=success?'Обращение отправлено':sending?'Шаг 2 · Отправка обращения':secondCode?'Шаг 2 · Подтверждение отправки':firstCode?'Шаг 1 · Подтверждение номера':request||s.stage==='locked'?'Шаг 2 · Обращение':'Шаг 1 · Контактные данные';
+$('#demoStepHint').textContent=locked?'Попытки закончились. Для нового прогона нажмите «Начать заново».':success?'Для нового прогона нажмите «Начать заново».':sending||sendSms?'Дождитесь завершения операции или выберите другой сценарий.':code?'Тестовый код: 123456. Настоящее СМС не отправляется.':request?'Файлы и обращение никуда не отправляются.':'Можно подставить тестовые данные или заполнить форму вручную.';
+}
+function render(){
+syncDemoControls();
+$('.shell').classList.toggle('has-success',s.stage==='success');$('.screen').classList.toggle('is-success',s.stage==='success');
+if(s.stage==='success'){ui.innerHTML='<section class="card success" id="successPanel" tabindex="-1"><span class="circle">'+icon('check')+'</span><div><h2>Обращение отправлено</h2><p>Ответим на '+esc(s.email)+' в течение 15 рабочих дней</p></div><button class="secondary" type="button" id="home">На главную</button></section>';$('#home').onclick=()=>reset('empty');return;}
+const active=contactStages.includes(s.stage);
+ui.innerHTML=active?contact()+'<section class="card step-pending">'+info('Обращение','Откроется после подтверждения номера',2,true)+'</section>':'<section class="card step-complete">'+info('Контактные данные',esc(s.name)+',<br class="mobile-break"> '+esc(s.phone),'ok')+'</section>'+appeal();
+if(active){for(const k of Object.keys(labels)){const el=$('#'+k);el.oninput=()=>{const v=k==='phone'?pFormat(el.value):el.value;if(el.value!==v)el.value=v;s[k]=v;refreshContact();};el.onblur=()=>{if(s[k].trim())s.touched[k]=true;refreshContact();};}
+$('#consent').onchange=e=>{s.consent=e.target.checked;refreshContact();};
+$('#contact').onsubmit=e=>{e.preventDefault();if(s.stage!=='contact')return;const keys=Object.keys(labels), k=keys.find(k=>errorContact(k)), already=s.tried||keys.some(k=>s.touched[k]&&errorContact(k));s.tried=true;if(k||!s.consent){s.contactAlert=already;s.smsError=false;refreshContact();focusTo(k?'#'+k:'#consent');return;}s.contactAlert=false;refreshContact();sms(false);};refreshContact();
+}else{
+const form=$('#appeal');form.onsubmit=e=>{e.preventDefault();submit();};
+form.querySelectorAll('input[name=kind]').forEach(x=>x.onchange=()=>{s.kind=x.value;refreshAppeal();});
+$('#message').oninput=e=>{s.message=e.target.value;refreshAppeal();};
+refreshAppeal();wireUploads();}
+document.querySelectorAll('.legal').forEach(x=>x.onclick=e=>{e.preventDefault();$('#legalTitle').textContent=x.dataset.doc;$('#legal').showModal();});
+const code=$('#code');if(code){code.oninput=e=>{
+if(s.stage!=='otp'&&s.stage!=='retryOtp')return;
+let v=e.target.value.replace(/\D/g,'');
+if(s.otpError){if(e.inputType?.startsWith('delete'))v='';else if(e.data!=null)v=e.data.replace(/\D/g,'');else if(v.startsWith(s.otp))v=v.slice(s.otp.length);s.otpError='';}
+s.otp=v.slice(0,6);code.value=s.otp;refreshOtp();if(s.otp.length===6)verifyCode();};
+code.onpaste=e=>{const v=e.clipboardData?.getData('text')?.replace(/\D/g,'');if(!v)return;e.preventDefault();s.otpError='';s.otp=v.slice(0,6);code.value=s.otp;refreshOtp();if(s.otp.length===6)verifyCode();};code.onclick=()=>code.setSelectionRange(code.value.length,code.value.length);refreshOtp();}
+const resend=$('#resend');if(resend)resend.onclick=()=>{if(s.attempts>0&&(Date.now()>=s.resendAt||s.stage.endsWith('Expired')))sms(s.otpMode==='retry',true);};countdown();
+const retryCode=$('#retryCode');if(retryCode)retryCode.onclick=verifyCode;
+const edit=$('#editPhone');if(edit)edit.onclick=()=>{s.otp='';s.otpError='';s.resendAt=0;stage('contact');focusTo('#phone');};
+const alt=$('#alt');if(alt)alt.onclick=()=>{$('#support').hidden=false;focusTo('#support');};
+}
+function refreshContact(){for(const k of Object.keys(labels)){let error=(s.tried||s.touched[k])?errorContact(k):'';$('#box-'+k).classList.toggle('bad',!!error);$('#'+k).setAttribute('aria-invalid',String(!!error));const hint=$('#hint-'+k);hint.textContent=error||hints[k];hint.hidden=!hint.textContent;}
+const bad=s.tried&&!s.consent;$('#consent').setAttribute('aria-invalid',String(bad));$('#consent-error').hidden=!bad;if(!bad&&!Object.keys(labels).some(errorContact))s.contactAlert=false;const notice=$('#contactNotice');if(notice)notice.hidden=!s.contactAlert;}
+function refreshAppeal(){const field=$('#message');if(!field)return;const tooLong=s.message.length>chatLimit, missing=s.appealTried&&!s.message.trim();$('#messageWrap').classList.toggle('bad',tooLong||missing);
+field.setAttribute('aria-invalid',String(tooLong||missing));$('#counter').textContent=s.message.length+'/'+chatLimit;$('#messageError').hidden=!(tooLong||missing);$('#messageError').textContent=tooLong?'Сократите текст до 2000 символов':'Напишите текст обращения';$('#kindError').hidden=!(s.appealTried&&!s.kind);
+field.style.height='auto';field.style.height=Math.min(320,field.scrollHeight)+'px';
+}
+function refreshOtp(){
+const reply=$('#otp-error');if(!reply)return;
+reply.textContent=s.otpError;reply.hidden=!s.otpError;$('#code').setAttribute('aria-invalid',String(!!s.otpError));$('#otp-wrap').classList.toggle('bad',!!s.otpError);
+document.querySelectorAll('.cell').forEach((el,i)=>{el.textContent=$('#otp-wrap').classList.contains('frozen')?'':s.otp[i]||'';el.classList.toggle('current',i===s.otp.length);});}
+function countdown(){const r=$('#resend');if(!r)return;const remaining=Math.max(0,Math.ceil((s.resendAt-Date.now())/1000));r.disabled=remaining>0;r.textContent=remaining>0?'Отправить код повторно через '+remaining+' сек':'Отправить код повторно';}
+setInterval(countdown,250);
+function sms(retry,resend=false){
+if(s.attempts<=0||['smsLoading','retrySms','otpResend','retryResend'].includes(s.stage))return;
+s.otp='';s.otpError='';s.smsError=false;s.otpMode=retry?'retry':'first';
+const fail=$('#smsResult').value==='fail';$('#smsResult').value='ok';
+stage(resend?(retry?'retryResend':'otpResend'):(retry?'retrySms':'smsLoading'));
+later(700,()=>{
+if(fail){s.resendAt=0;if(retry||resend){stage(retry?'retryResendFail':'otpResendFail');focusTo('#resend');}else{s.smsError=true;stage('contact');focusTo('#contact button[type=submit]');}return;}
+s.resendAt=Date.now()+duration;stage(retry?'retryOtp':'otp');revealOtp();focusTo('#code');
+});}
+function verifyCode(){
+const retry=s.otpMode==='retry',success=s.otp==='123456',serviceError=$('#verifyResult').value==='fail';
+$('#verifyResult').value='ok';stage(retry?'retryVerify':'otpVerify');
+later(560,()=>{
+if(serviceError){stage(retry?'retryVerifyFail':'otpVerifyFail');focusTo('#retryCode');return;}
+if(success){if(retry)send();else{stage('request');focusTo('#complaint');}return;}
+s.attempts--;
+if(!s.attempts){stage(retry?'locked':'otpLocked');focusTo(retry?'#alt':'#otpZone');return;}
+s.otpError=wrongCode();stage(retry?'retryOtp':'otp');focusTo('#code');
+});}
+
+function refreshUploads(){const u=$('#uploads');if(u){u.innerHTML=uploadView();wireUploads();}syncDemoControls();}
+function currentFiles(){return s.files.filter(f=>f.state!=='failed').length;}
+function wireUploads(){const picker=$('#fileInput');if(!picker)return;picker.onchange=e=>{addFiles(Array.from(e.target.files).map(f=>({name:f.name,bytes:f.size})));};
+document.querySelectorAll('[data-remove-file]').forEach(x=>x.onclick=()=>{s.files=s.files.filter(f=>f.id!==Number(x.dataset.removeFile));s.fileNotice='';refreshUploads();refreshNotice();});
+document.querySelectorAll('[data-retry-file]').forEach(x=>x.onclick=()=>{const f=s.files.find(f=>f.id===Number(x.dataset.retryFile));if(!f||currentFiles()>=5||s.fileAttempts<=0)return;s.files=s.files.filter(a=>a!==f);addFiles([f]);});}
+function refreshNotice(){if(!s.files.some(f=>f.state==='pending')&&s.notice===pendingFiles)s.notice='';
+if(!s.files.some(f=>f.state==='failed')&&s.notice===invalidFiles)s.notice='';const node=$('#appealNotice');if(node)node.innerHTML=callout(s.notice);}
+function addFiles(raw){if(!$('#uploads')||s.stage!=='request'||currentFiles()>=5||s.fileAttempts<=0)return;let omitted=0,candidate=[], slots=5-currentFiles();s.fileNotice='';
+for(const data of raw){const ext=data.name.split('.').at(-1).toLowerCase();const f={id:++seq,name:data.name,bytes:data.bytes,state:'pending',error:'',retry:false};if(slots<=0){omitted++;continue;}
+if(data.bytes>sizeLimit){f.state='failed';f.error='Превышен допустимый размер файла';}
+else if(!allowed.includes(ext)){f.state='failed';f.error='Недопустимый формат файла';}
+if(f.state==='pending'){slots--;candidate.push(f);}
+s.files.push(f);}
+if(omitted)s.fileNotice=overflowFiles;
+if(candidate.length){s.fileAttempts--;const result=$('#fileResult').value;$('#fileResult').value='ok';for(const f of candidate){f.result=result;f.uploading=true;}
+later(750,()=>{let changed=false;for(const f of candidate){if(f.state==='pending'&&s.files.includes(f)){f.uploading=false;changed=true;}}if(changed)refreshUploads();});
+later(demoFileDuration,()=>finishFiles(candidate.map(f=>f.id)));}
+refreshUploads();refreshNotice();}
+function finishFiles(ids=s.files.map(f=>f.id)){
+for(const f of s.files){if(f.state!=='pending'||!ids.includes(f.id))continue;f.state=f.result==='fail'||f.result==='archive'?'failed':'ok';f.error=f.result==='archive'?'Архив зашифрован':f.result==='fail'?'Файл не удалось сохранить':'';f.retry=f.result==='fail';}
+refreshUploads();refreshNotice();}
+function submit(){if(s.stage!=='request')return;s.appealTried=true;refreshAppeal();if(!s.kind||!s.message.trim()||s.message.length>chatLimit){focusTo(!s.kind?'#complaint':'#message');return;}
+if(s.files.some(f=>f.state==='pending')){s.notice=pendingFiles;refreshNotice();return;}
+if(s.fileAttempts>0&&s.files.some(f=>f.state==='failed')){s.notice=invalidFiles;refreshNotice();return;}
+if(s.retry)sms(true);else send();}
+function send(){stage('sending');const fail=$('#sendResult').value==='fail';$('#sendResult').value='ok';
+later(800,()=>{if(!fail){stage('success');focusTo('#successPanel');return;}s.attempts--;s.retry=true;if(!s.attempts){stage('locked');focusTo('#alt');return;}s.notice=sendFailed();stage('request');focusTo('#send');});}
+function reset(p='empty',focusCode=true){
+epoch++;s=clean();$('#support').hidden=true;for(const id of ['smsResult','verifyResult','fileResult','sendResult'])$('#'+id).value='ok';$('#preset').value='';qa.textContent='';
+if(!['empty','invalid','invalidAlert'].includes(p))setDemo();
+if(['invalid','invalidAlert'].includes(p)){s.phone='+7 912 34';s.email='demo.example.com';s.tried=true;s.contactAlert=p==='invalidAlert';}
+if(p==='smsLoading')s.stage='smsLoading';
+if(p==='smsFail')s.smsError=true;
+if(['otp','otpInput','otpVerify','badOtp','resend','expired','lockedOtp','resendFail','verifyFail'].includes(p)){s.stage=p==='expired'?'otpExpired':p==='lockedOtp'?'otpLocked':p==='otpVerify'?'otpVerify':p==='resendFail'?'otpResendFail':p==='verifyFail'?'otpVerifyFail':'otp';s.resendAt=['resend','expired','resendFail','verifyFail'].includes(p)?0:Date.now()+duration;
+if(p==='verifyFail')s.otp='123456';
+if(p==='lockedOtp')s.attempts=0;if(p==='otpInput'){s.otp='47';s.resendAt=Date.now()+21000;}if(p==='otpVerify')s.otp='471902';if(p==='badOtp'){s.attempts=2;s.otp='479003';s.otpError=wrongCode();}}
+if(['request','requestReady','reqInvalid','textLimit','checking','checkingWarn','checked','fileBatch','fileErrors','fileErrorsWarn','fileOverflow','maxFiles','lowFiles','noChecks','sending','success','requestFail','retryOtp','retrySmsFail','retryVerifyFail','retryWrong','locked'].includes(p)){
+s.stage='request';if(!['request','reqInvalid'].includes(p))setAppeal();
+if(p==='reqInvalid')s.appealTried=true;
+if(p==='textLimit')s.message='Тестовый текст. '.repeat(140).slice(0,2003);
+const create=(name,state,bytes,error='',retry=false)=>({id:++seq,name,state,bytes,error,retry,result:'ok'});
+if(['checking','checkingWarn','checked','fileBatch','fileErrors','fileErrorsWarn','fileOverflow','maxFiles','lowFiles','noChecks','locked'].includes(p)){
+s.files.push(create('Договор.pdf',['checking','checkingWarn'].includes(p)?'pending':'ok',2400000));s.fileAttempts=9;}
+if(['checking','checkingWarn','checked','fileBatch'].includes(p))s.files.push(create('Приложение.pdf',['checking','checkingWarn'].includes(p)?'pending':'ok',4800000),create('Снимок.png',['checking','checkingWarn'].includes(p)?'pending':'ok',1500000));
+if(p==='fileBatch')s.files.push(create('Новый файл.pdf','pending',800000));
+if(['fileErrors','fileErrorsWarn'].includes(p))s.files.push(create('Не сохранился.png','failed',320000, 'Файл не удалось сохранить',true),create('Архив.rar','failed',1400000,'Архив зашифрован'),create('Видео.mp4','failed',32000000,'Превышен допустимый размер файла'));
+if(['maxFiles','fileOverflow'].includes(p))for(let i=1;i<=4;i++)s.files.push(create('Приложение '+i+'.pdf','ok',1600000));
+if(p==='fileOverflow'){s.fileNotice=overflowFiles;s.files.at(-1).state='pending';}
+if(['checking','checkingWarn'].includes(p))s.files.at(-1).uploading=true;
+if(p==='checkingWarn')s.notice=pendingFiles;
+if(p==='fileErrorsWarn')s.notice=invalidFiles;
+if(p==='lowFiles')s.fileAttempts=2;if(p==='noChecks')s.fileAttempts=0;
+if(p==='requestFail'){s.retry=true;s.attempts=2;s.notice=sendFailed();}
+if(['retryOtp','retrySmsFail','retryVerifyFail','retryWrong'].includes(p)){s.retry=true;s.attempts=p==='retryWrong'?1:2;s.otpMode='retry';s.stage=p==='retrySmsFail'?'retryResendFail':p==='retryVerifyFail'?'retryVerifyFail':'retryOtp';s.resendAt=p==='retrySmsFail'?0:Date.now()+duration;s.files.push(create('Договор.pdf','ok',2400000));if(p==='retryVerifyFail')s.otp='123456';if(p==='retryWrong'){s.otp='479003';s.otpError=wrongCode();}}
+if(p==='locked'){s.attempts=0;s.stage='locked';}if(p==='success')s.stage='success';
+if(p==='sending')s.stage='sending';
+}
+render();if(['checking','checkingWarn','fileBatch','fileOverflow'].includes(p)){
+later(1200,()=>{s.files.forEach(f=>{f.uploading=false;});refreshUploads();});
+later(demoFileDuration,()=>finishFiles());}
+if(focusCode&&['otp','otpInput','resend','badOtp','retryOtp'].includes(p))focusTo('#code');
+}
+$('#sample').onclick=()=>{reset('valid');qa.textContent='Подставлены вымышленные контакты. Нажмите «Получить код».';};
+$('#reset').onclick=()=>{reset();focusTo('#name');};
+$('#preset').onchange=e=>{const selected=e.target.value;if(selected){reset(selected,false);e.target.value=selected;}};
+$('#demoFile').onclick=()=>{if(s.stage!=='request'){qa.textContent='Сначала откройте шаг «Обращение».';return;}if(currentFiles()>=5||!s.fileAttempts){qa.textContent='Добавление файла недоступно.';return;}addFiles([{name:'Тестовый файл '+(seq+1)+'.pdf',bytes:2400000}]);qa.textContent='Тестовый файл добавлен.';};
+$('#finishFiles').onclick=()=>{finishFiles();qa.textContent='Проверка тестовых файлов завершена.';};
+$('#expireOtp').onclick=()=>{if(s.stage==='otp'||s.stage==='retryOtp'){s.resendAt=0;stage(s.stage==='otp'?'otpExpired':'retryExpired');focusTo('#resend');qa.textContent='Тестовый код просрочен.';}else qa.textContent='Сначала запросите код.';};
+
+const layoutPanel=$('#previewPanel'), layoutWorkspace=$('#workspace');
+const layoutChoices=[...document.querySelectorAll('.layout-tabs [role=tab]')];
+let chosenWidth=0, layoutFrame=0;
+function activeLayout(w){return w>=1400?1400:w>=1024?1024:w>=768?768:375;}
+function refreshLayout(){
+  const available=layoutPanel.clientWidth;
+  if(!available)return;
+  const width=chosenWidth||Math.min(1400,available), scale=Math.min(1,available/width);
+  layoutWorkspace.style.width=width+'px';
+  layoutWorkspace.style.transform=scale<1?'scale('+scale+')':'none';
+  layoutWorkspace.style.marginLeft=Math.max(0,(available-width*scale)/2)+'px';
+  layoutWorkspace.style.marginRight='0';
+  layoutPanel.style.height=Math.ceil(layoutWorkspace.scrollHeight*scale)+'px';
+  const rounded=Math.round(scale*100), active=activeLayout(width);
+  const status=chosenWidth?'Макет '+width+' px'+(scale<1?' · масштаб '+rounded+'%':''):'Окно '+width+' px · '+(active===375?'мобильная раскладка':active+' px');
+  if($('#layoutStatus').textContent!==status)$('#layoutStatus').textContent=status;
+}
+function scheduleLayout(){if(layoutFrame)return;layoutFrame=requestAnimationFrame(()=>{layoutFrame=0;refreshLayout();});}
+function chooseLayout(button){
+  chosenWidth=Number(button.dataset.width);
+  for(const tab of layoutChoices){const on=tab===button;tab.setAttribute('aria-selected',on?'true':'false');tab.tabIndex=on?0:-1;}
+  layoutPanel.setAttribute('aria-labelledby',button.id);
+  refreshLayout();
+}
+for(const button of layoutChoices)button.addEventListener('click',()=>chooseLayout(button));
+$('.layout-tabs').addEventListener('keydown',e=>{
+  const i=layoutChoices.indexOf(e.target);if(i<0)return;
+  const map={ArrowRight:(i+1)%layoutChoices.length,ArrowLeft:(i+layoutChoices.length-1)%layoutChoices.length,Home:0,End:layoutChoices.length-1};
+  if(!(e.key in map))return;
+  e.preventDefault();const button=layoutChoices[map[e.key]];chooseLayout(button);button.focus();
+});
+const observer=new ResizeObserver(scheduleLayout);observer.observe(layoutPanel);observer.observe(layoutWorkspace);
+window.addEventListener('resize',scheduleLayout);
+refreshLayout();
+
+reset();
+</script></body></html>
